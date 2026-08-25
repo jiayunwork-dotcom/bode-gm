@@ -72,14 +72,14 @@ func (t TF) At(omega float64) Response {
 	if mag > 0 {
 		deg = phase * 180 / math.Pi
 	}
-	return Response{
+	return HoldAtLive(Response{
 		Omega:     omega,
 		Value:     v,
 		Magnitude: mag,
 		Phase:     phase,
 		DB:        db,
 		Deg:       deg,
-	}
+	})
 }
 
 func FromCoeffs(num, den []float64, gain, delay float64) TF {
