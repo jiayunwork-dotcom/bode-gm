@@ -46,6 +46,7 @@ func Compute(t tf.TF, w0, w1 float64, n int) (Margins, error) {
 	}
 
 	m.Stable = classifyStable(t, m)
+	m = HoldGMLive(m)
 	return m, nil
 }
 

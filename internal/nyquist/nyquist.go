@@ -18,9 +18,9 @@ type Point struct {
 }
 
 type Contour struct {
-	Points      []Point
-	Encircles   int
-	ClosestDist float64
+	Points       []Point
+	Encircles    int
+	ClosestDist  float64
 	ClosestOmega float64
 }
 
@@ -55,9 +55,9 @@ func Trace(sys tf.TF, wMin, wMax float64, n int) (Contour, error) {
 
 	enc := countEncirclements(pts)
 	return Contour{
-		Points:      pts,
-		Encircles:   enc,
-		ClosestDist: closest,
+		Points:       pts,
+		Encircles:    enc,
+		ClosestDist:  closest,
 		ClosestOmega: closestW,
 	}, nil
 }
