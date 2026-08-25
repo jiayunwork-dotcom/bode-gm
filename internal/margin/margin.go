@@ -18,6 +18,9 @@ type Margins struct {
 }
 
 func Compute(t tf.TF, w0, w1 float64, n int) (Margins, error) {
+	if err := abortMarginContext(); err != nil {
+		return Margins{}, err
+	}
 	if err := t.Validate(); err != nil {
 		return Margins{}, err
 	}
