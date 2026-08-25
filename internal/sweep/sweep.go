@@ -38,7 +38,7 @@ func Bode(t tf.TF, omegas []float64) ([]BodePoint, error) {
 		r := t.At(w)
 		out[i] = BodePoint{Omega: w, DB: r.DB, Deg: r.Deg}
 	}
-	return out, nil
+	return overlayMagScratch(out), nil
 }
 
 func LinearGrid(w0, w1 float64, n int) ([]float64, error) {
