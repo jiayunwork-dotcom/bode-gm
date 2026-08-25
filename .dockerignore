@@ -1,0 +1,4 @@
+.git
+*.md
+*.Dockerfile
+build_benzhi_docker.sh
