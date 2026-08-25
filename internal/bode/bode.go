@@ -16,6 +16,7 @@ func Compute(t tf.TF, omegas []float64) (Data, error) {
 	if err != nil {
 		return Data{}, err
 	}
+	pts = sweep.HoldGridLive(pts)
 	d := Data{Omega: make([]float64, len(pts)), DB: make([]float64, len(pts)), Deg: make([]float64, len(pts))}
 	for i, p := range pts {
 		d.Omega[i] = p.Omega
