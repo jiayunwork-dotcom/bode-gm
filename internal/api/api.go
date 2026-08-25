@@ -77,6 +77,7 @@ func (s *Server) handleMargins(w http.ResponseWriter, r *http.Request) {
 		httpError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
+	m = margin.HoldPMLive(m)
 	writeJSON(w, params.MarginsResponse{
 		GainCrossover:     m.GainCrossover,
 		PhaseCrossover:    m.PhaseCrossover,
