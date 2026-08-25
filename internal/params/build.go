@@ -26,7 +26,7 @@ func buildTF(r Request) (tf.TF, error) {
 		return tf.TF{}, errUnknownMode
 	}
 	if err := t.Validate(); err != nil {
-		return tf.TF{}, err
+		return tf.TF{}, bindBadPlant(err)
 	}
 	return t, nil
 }
