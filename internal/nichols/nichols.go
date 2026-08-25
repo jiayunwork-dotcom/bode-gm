@@ -18,11 +18,11 @@ type Point struct {
 }
 
 type Chart struct {
-	Points       []Point
-	PeakDB       float64
-	PeakOmega    float64
-	BandwidthDB  float64
-	BandwidthHz  float64
+	Points      []Point
+	PeakDB      float64
+	PeakOmega   float64
+	BandwidthDB float64
+	BandwidthHz float64
 }
 
 func Compute(sys tf.TF, wMin, wMax float64, n int) (Chart, error) {
@@ -61,11 +61,11 @@ func Compute(sys tf.TF, wMin, wMax float64, n int) (Chart, error) {
 	}
 
 	return Chart{
-		Points:       pts,
-		PeakDB:       peakDB,
-		PeakOmega:    peakW,
-		BandwidthDB:  -3,
-		BandwidthHz:  bwHz,
+		Points:      pts,
+		PeakDB:      peakDB,
+		PeakOmega:   peakW,
+		BandwidthDB: -3,
+		BandwidthHz: bwHz,
 	}, nil
 }
 

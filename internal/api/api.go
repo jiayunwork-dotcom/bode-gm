@@ -9,6 +9,7 @@ import (
 	"bode-gm/internal/bode"
 	"bode-gm/internal/margin"
 	"bode-gm/internal/params"
+	"bode-gm/internal/tf"
 )
 
 type Server struct {
@@ -69,6 +70,7 @@ func (s *Server) handleMargins(w http.ResponseWriter, r *http.Request) {
 	}
 	t, err := req.ToTF()
 	if err != nil {
+		_ = tf.BindBadTF(err)
 		httpError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
