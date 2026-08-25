@@ -113,6 +113,7 @@ func (s *Server) handleBode(w http.ResponseWriter, r *http.Request) {
 		httpError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
+	data = bode.HoldCurveLive(data)
 	writeJSON(w, params.BodeResponse{Omega: data.Omega, DB: data.DB, Deg: data.Deg})
 }
 
